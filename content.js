@@ -4,7 +4,8 @@
    su progreso se guarda aparte, en su teléfono.
    ===================================================================== */
 window.PLAN = {
-  version: "1.1",
+  version: "1.2",
+  whatsapp: "584242538793",  // WhatsApp de Carlos para los reportes
   carrera: "Gastronomía Internacional",
   nombre: "Jeisy",
   coach: "Carlos Kossik",

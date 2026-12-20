@@ -106,7 +106,7 @@ function reporte() {
   return r;
 }
 $("sendReport").onclick = () => {
-  const tel = (S.ajustes.tel || "").replace(/\D/g, "");
+  const tel = (S.ajustes.tel || P.whatsapp || "").replace(/\D/g, "");
   const url = `https://wa.me/${tel}?text=${encodeURIComponent(reporte())}`;
   window.open(url, "_blank") || (location.href = url);
 };
@@ -420,7 +420,7 @@ $("calGen").onclick = () => {
   const t = fija(1).find(t => /calendario/i.test(t.txt) && !t.ok); if (t) { t.ok = true; save(); }
   toast("Abre el archivo y elige «Agregar todo»");
 };
-$("coachTel").value = S.ajustes.tel || "";
+$("coachTel").value = S.ajustes.tel || P.whatsapp || "";
 $("coachTel").oninput = e => { S.ajustes.tel = e.target.value; save(); };
 
 /* ---------- navegación ---------- */
