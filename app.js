@@ -436,6 +436,13 @@ function renderTodo() { const v = (location.hash || "#hoy").slice(1); show(VIEWS
 window.ics = ics;
 renderTodo();
 
+/* ---------- versión y actualización ---------- */
+$("verTxt").textContent = `Versión ${P.version} del plan. Si Carlos te avisa de una actualización, toca el botón.`;
+$("updBtn").onclick = async () => {
+  toast("Actualizando…");
+  try { const rs = await navigator.serviceWorker?.getRegistrations(); for (const r of rs || []) await r.unregister(); const ks = await caches?.keys(); for (const k of ks || []) await caches.delete(k); } catch (e) {}
+  location.reload();
+};
 /* ---------- instalación offline ---------- */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
