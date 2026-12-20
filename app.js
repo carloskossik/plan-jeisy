@@ -304,6 +304,32 @@ function lectura(g) {
   if (g.pal && g.pausas < g.pal / 25) v.push("Pocas pausas para este texto: respeta las barras de la partitura.");
   return v;
 }
+/* archivo listo para compartir: m4a en iPhone; WAV (universal) en los demás */
+const LISTOS = {};
+function wav(au) {
+  const sr = 16000, src = au.getChannelData(0), ratio = au.sampleRate / sr, n = Math.floor(src.length / ratio);
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, src[Math.floor(i * ratio)])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+  return new Blob([buf], { type:"audio/wav" });
+}
+async function prepara(id, g) {
+  if (LISTOS[id] || prepara[id]) return; prepara[id] = 1;
+  try {
+    const blob = await leeAudio(id); if (!blob) return;
+    const base = `Jeisy-dia${g.dia}-${g.alc}`;
+    if (/mp4|aac|m4a/.test(blob.type)) LISTOS[id] = new File([blob], base + ".m4a", { type:"audio/mp4" });
+    else {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const ab = await blob.arrayBuffer();
+      const au = await new Promise((ok, ko) => { const p = ctx.decodeAudioData(ab, ok, ko); p?.then?.(ok, ko); });
+      LISTOS[id] = new File([wav(au)], base + ".wav", { type:"audio/wav" });
+    }
+  } catch (e) { const blob = await leeAudio(id).catch(() => null); if (blob) LISTOS[id] = new File([blob], `Jeisy-dia${g.dia}-${g.alc}.webm`, { type:"video/webm" }); }
+  finally { delete prepara[id]; marcaListo(id); }
+}
+function marcaListo(id) { const b = document.querySelector(`.rec[data-g="${id}"] [data-a="share"]`); if (b && LISTOS[id]) { b.disabled = false; b.textContent = "Enviar audio a Carlos"; } }
 async function renderRec() {
   const gs = [...S.grabs].reverse();
   $("recList").innerHTML = gs.map(g => `
@@ -317,9 +343,10 @@ async function renderRec() {
         <div><b>${g.pausas} <small>(${g.largas} largas)</small></b><span>Pausas</span></div>
         <div><b>${g.din} dB</b><span>Variación de volumen</span></div>
       </div><ul class="verdict">${lectura(g).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`}
-      <div class="row" style="margin-top:8px"><button class="btn sm acc" data-a="share">Enviar audio a Carlos</button><button class="btn sm alt" data-a="save">Guardar en mi teléfono</button><button class="btn sm alt" data-a="del">Borrar</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm acc" data-a="share">${LISTOS[g.id] ? "Enviar audio a Carlos" : "Preparando audio…"}</button><button class="btn sm alt" data-a="save">Guardar en mi teléfono</button><button class="btn sm alt" data-a="del">Borrar</button></div>
     </div>`).join("") || `<p class="muted">Aún no tienes grabaciones.</p>`;
   for (const el of document.querySelectorAll("#recList audio")) {
+    const gg = S.grabs.find(x => x.id === el.dataset.src); if (gg) prepara(gg.id, gg);
     try { const b = await leeAudio(el.dataset.src); if (b) { el.onloadedmetadata = () => { if (el.duration === Infinity) { el.currentTime = 1e101; el.ontimeupdate = () => { el.ontimeupdate = null; el.currentTime = 0; }; } }; el.src = URL.createObjectURL(b); el.load(); } else el.replaceWith(Object.assign(document.createElement("p"), { className:"muted", textContent:"Audio no disponible en este teléfono." })); } catch (e) {}
   }
 }
@@ -327,14 +354,16 @@ $("recList").onclick = async e => {
   const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".rec").dataset.g, g = S.grabs.find(x => x.id === id);
   if (b.dataset.a === "del") { if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Toca otra vez para borrar"; return; } S.grabs = S.grabs.filter(x => x !== g); try { await idb.del(id); } catch (e) {} save(); renderRec(); }
   if (b.dataset.a === "share" || b.dataset.a === "save") {
-    const blob = await leeAudio(id).catch(() => null); if (!blob) return toast("Audio no disponible");
-    const ext = /mp4|aac|m4a/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
-    const file = new File([blob], `Jeisy-dia${g.dia}-${g.alc}.${ext}`, { type:blob.type });
-    const txt = `Grabación de ${P.nombre} · Día ${g.dia} · ${g.alcance}: ${mmss(g.activo || g.dur)}, ${g.ppm || "–"} ppm, ${g.pausas} pausas, variación ${g.din} dB`;
+    const file = LISTOS[id];
+    if (!file) { toast("Preparando el audio… vuelve a tocar en un segundo"); prepara(id, g); return; }
     const baja = () => { const a = Object.assign(document.createElement("a"), { href:URL.createObjectURL(file), download:file.name }); document.body.append(a); a.click(); a.remove(); };
     if (b.dataset.a === "save") { baja(); toast("Audio guardado en Descargas / Archivos"); return; }
-    if (navigator.canShare?.({ files:[file] })) { toast("Elige WhatsApp y luego el chat de Carlos"); try { await navigator.share({ files:[file] }); } catch (e) {} }
-    else { baja(); toast("Audio descargado: adjúntalo en WhatsApp como documento"); }
+    let ok = false; try { ok = !!navigator.canShare?.({ files:[file] }); } catch (e) {}
+    if (!ok) { baja(); toast("Tu navegador no abre el menú de compartir: el audio se descargó. Adjúntalo en WhatsApp como documento."); return; }
+    navigator.share({ files:[file], title:file.name }).then(() => toast("Listo")).catch(e => {
+      if (e && e.name === "AbortError") return;
+      baja(); toast("No se abrió el menú de compartir: el audio se descargó. Adjúntalo en WhatsApp como documento.");
+    });
   }
 };
 
