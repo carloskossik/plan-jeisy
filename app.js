@@ -237,6 +237,7 @@ const idb = (() => { let p; const open = () => p = p || new Promise((ok, ko) => 
   const tx = async (m, f) => { const db = await open(); return new Promise((ok, ko) => { const t = db.transaction("a", m); const q = f(t.objectStore("a")); t.oncomplete = () => ok(q?.result); t.onerror = () => ko(t.error); }); };
   return { put:(k, v) => tx("readwrite", s => s.put(v, k)), get:k => tx("readonly", s => s.get(k)), del:k => tx("readwrite", s => s.delete(k)) }; })();
 
+const leeAudio = async id => { const v = await idb.get(id); if (!v) return null; if (v instanceof Blob) return v; return new Blob([v.buf], { type:v.type || "audio/mp4" }); };
 /* ---------- grabadora y análisis ---------- */
 const ALC = [["completo", `Discurso completo (${PAL_TOTAL} palabras)`], ...window.BLOQUES.map(b => [b.id, `${b.nombre} (${PAL_BLOQUE[b.id]} palabras)`]), ["libre", "Práctica libre (sin medir ritmo)"]];
 $("recScope").innerHTML = ALC.map(a => `<option value="${a[0]}">${esc(a[1])}</option>`).join("");
@@ -249,7 +250,8 @@ $("recBtn").onclick = async () => {
   if (!puedeGrabar) return toast("Este navegador no permite grabar");
   try { stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false } }); }
   catch (e) { return toast("Permite el micrófono para grabar"); }
-  const tipos = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const tipos = apple ? ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"] : ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
   const mime = tipos.find(t => MediaRecorder.isTypeSupported?.(t)) || "";
   MR = new MediaRecorder(stream, mime ? { mimeType:mime } : undefined); chunks = [];
   MR.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -272,7 +274,7 @@ async function fin() {
   const id = "g" + Date.now();
   const n = diaDe(hoy()) >= 1 ? diaHoy() : 1;
   const g = Object.assign({ id, ts:Date.now(), dia:n, alc, alcance:ALC.find(a => a[0] === alc)[1].replace(/ \(.*/, ""), mime:blob.type }, m);
-  try { await idb.put(id, blob); } catch (e) { g.sinAudio = true; }
+  try { await idb.put(id, { buf:await blob.arrayBuffer(), type:blob.type }); } catch (e) { g.sinAudio = true; }
   S.grabs.push(g);
   const t = fija(n).find(t => t.ex === "rec" && !t.ok); if (t) t.ok = true;
   save(); $("recState").textContent = "Grabación guardada. Revísala abajo."; $("recTime").textContent = "00:00";
@@ -307,7 +309,7 @@ async function renderRec() {
   $("recList").innerHTML = gs.map(g => `
     <div class="rec" data-g="${g.id}">
       <b>${esc(g.alcance)}</b> <span class="muted">· Día ${g.dia} · ${new Date(g.ts).toLocaleString("es-CL", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })}</span>
-      <audio controls preload="none" data-src="${g.id}"></audio>
+      <audio controls preload="metadata" playsinline data-src="${g.id}"></audio>
       ${g.err ? `<p class="muted">No se pudo analizar este audio en el teléfono; Carlos igual puede escucharlo.</p>` : `
       <div class="metrics">
         <div><b>${mmss(g.activo || g.dur)}</b><span>Duración hablando</span></div>
@@ -315,22 +317,24 @@ async function renderRec() {
         <div><b>${g.pausas} <small>(${g.largas} largas)</small></b><span>Pausas</span></div>
         <div><b>${g.din} dB</b><span>Variación de volumen</span></div>
       </div><ul class="verdict">${lectura(g).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`}
-      <div class="row" style="margin-top:8px"><button class="btn sm acc" data-a="share">Enviar audio a Carlos</button><button class="btn sm alt" data-a="del">Borrar</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm acc" data-a="share">Enviar audio a Carlos</button><button class="btn sm alt" data-a="save">Guardar en mi teléfono</button><button class="btn sm alt" data-a="del">Borrar</button></div>
     </div>`).join("") || `<p class="muted">Aún no tienes grabaciones.</p>`;
   for (const el of document.querySelectorAll("#recList audio")) {
-    try { const b = await idb.get(el.dataset.src); if (b) el.src = URL.createObjectURL(b); else el.replaceWith(Object.assign(document.createElement("p"), { className:"muted", textContent:"Audio no disponible en este teléfono." })); } catch (e) {}
+    try { const b = await leeAudio(el.dataset.src); if (b) { el.onloadedmetadata = () => { if (el.duration === Infinity) { el.currentTime = 1e101; el.ontimeupdate = () => { el.ontimeupdate = null; el.currentTime = 0; }; } }; el.src = URL.createObjectURL(b); el.load(); } else el.replaceWith(Object.assign(document.createElement("p"), { className:"muted", textContent:"Audio no disponible en este teléfono." })); } catch (e) {}
   }
 }
 $("recList").onclick = async e => {
   const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".rec").dataset.g, g = S.grabs.find(x => x.id === id);
   if (b.dataset.a === "del") { if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Toca otra vez para borrar"; return; } S.grabs = S.grabs.filter(x => x !== g); try { await idb.del(id); } catch (e) {} save(); renderRec(); }
-  if (b.dataset.a === "share") {
-    const blob = await idb.get(id).catch(() => null); if (!blob) return toast("Audio no disponible");
+  if (b.dataset.a === "share" || b.dataset.a === "save") {
+    const blob = await leeAudio(id).catch(() => null); if (!blob) return toast("Audio no disponible");
     const ext = /mp4|aac|m4a/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
     const file = new File([blob], `Jeisy-dia${g.dia}-${g.alc}.${ext}`, { type:blob.type });
     const txt = `Grabación de ${P.nombre} · Día ${g.dia} · ${g.alcance}: ${mmss(g.activo || g.dur)}, ${g.ppm || "–"} ppm, ${g.pausas} pausas, variación ${g.din} dB`;
-    if (navigator.canShare?.({ files:[file] })) { try { await navigator.share({ files:[file], text:txt }); } catch (e) {} }
-    else { const a = Object.assign(document.createElement("a"), { href:URL.createObjectURL(file), download:file.name }); document.body.append(a); a.click(); a.remove(); toast("Audio descargado: envíalo por WhatsApp como archivo"); }
+    const baja = () => { const a = Object.assign(document.createElement("a"), { href:URL.createObjectURL(file), download:file.name }); document.body.append(a); a.click(); a.remove(); };
+    if (b.dataset.a === "save") { baja(); toast("Audio guardado en Descargas / Archivos"); return; }
+    if (navigator.canShare?.({ files:[file] })) { toast("Elige WhatsApp y luego el chat de Carlos"); try { await navigator.share({ files:[file] }); } catch (e) {} }
+    else { baja(); toast("Audio descargado: adjúntalo en WhatsApp como documento"); }
   }
 };
 
