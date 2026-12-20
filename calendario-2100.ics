@@ -1,0 +1,304 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ComunicArte//Plan Jeisy//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mi discurso
+BEGIN:VEVENT
+UID:plan-jeisy-dia1@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261221T210000
+DURATION:PT35M
+SUMMARY:Práctica día 1: Bienvenida y diagnóstico
+DESCRIPTION:• Lee la guía de la app (pestaña Guía)\n• Instal
+ a la app en tu pantalla de inicio\n• Importa el calendario c
+ on tus recordatorios\n• GRABA tu discurso completo\, tal com
+ o lo lees hoy\, y envíalo a Carlos\n• Respiración diafragmát
+ ica (5 min)\n• Afirmaciones en voz alta\n\nAbre tu app: http
+ s://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia2@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261222T210000
+DURATION:PT35M
+SUMMARY:Práctica día 2: Entender antes de leer
+DESCRIPTION:• Calentamiento vocal de 10 minutos\n• Respiraci
+ ón diafragmática\n• «Sss» sostenida\n• Lee el discurso compl
+ eto en voz alta y resume cada bloque en una frase (pestaña D
+ iscurso)\n• Afirmaciones\n\nAbre tu app: https://carloskossi
+ k.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia3@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261223T210000
+DURATION:PT35M
+SUMMARY:Práctica día 3: Articulación y primeros bloques
+DESCRIPTION:• Calentamiento vocal\n• Labios\, lengua y mandí
+ bula\n• Vocales claras\n• Lee con la partitura los bloques 1
+  y 2 (saludo y camino recorrido)\n• Graba los bloques 1 y 2\
+ n• Diario de evidencias\n\nAbre tu app: https://carloskossik
+ .github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia4@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261224T210000
+DURATION:PT35M
+SUMMARY:Práctica día 4: Día liviano · Nochebuena
+DESCRIPTION:• Respiración diafragmática\n• Afirmaciones\n• V
+ isualización del acto (3 a 5 min)\n\nAbre tu app: https://ca
+ rloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia5@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261225T210000
+DURATION:PT35M
+SUMMARY:Práctica día 5: Día liviano · Navidad
+DESCRIPTION:• Respiración 4-7-8\n• Escucha tu grabación del 
+ día 1: una vez para la claridad y otra para el ritmo\; anota
+  un ajuste\n• Afirmaciones\n\nAbre tu app: https://carloskos
+ sik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia6@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261226T210000
+DURATION:PT35M
+SUMMARY:Práctica día 6: Bloque 3: todos llegamos distintos
+DESCRIPTION:• Calentamiento vocal\n• Lápiz entre los dientes
+  con el bloque 3\n• Trabalenguas lento → rápido\n• Lee con l
+ a partitura el bloque 3\; ensaya la frase central «no cabe e
+ n una hoja de papel»\n• Graba el bloque 3\n\nAbre tu app: ht
+ tps://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia7@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261227T210000
+DURATION:PT35M
+SUMMARY:Práctica día 7: Bloque 4: agradecimientos
+DESCRIPTION:• Calentamiento vocal\n• Palabras difíciles de t
+ u discurso\n• Lee con la partitura el bloque 4\; practica re
+ spirar antes de «Este logro también les pertenece»\n• Pausas
+  que dan sentido\n• Graba el bloque 4\n\nAbre tu app: https:
+ //carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia8@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261228T210000
+DURATION:PT35M
+SUMMARY:Práctica día 8: Bloques 5 y 6: profesión\, futuro y 
+ cierre
+DESCRIPTION:• Calentamiento vocal\n• Trabalenguas\n• Lee con
+  la partitura los bloques 5 y 6\; marca el crescendo final\n
+ • Graba los bloques 5 y 6\n• Diario de evidencias\n\nAbre tu
+  app: https://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia9@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261229T210000
+DURATION:PT35M
+SUMMARY:Práctica día 9: Primer discurso completo con partitu
+ ra
+DESCRIPTION:• Calentamiento vocal\n• Mide tu velocidad\n• Le
+ e el discurso completo con la partitura\, sentada\n• GRABA e
+ l discurso completo (2.ª medición) y envíalo a Carlos\n\nAbr
+ e tu app: https://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia10@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261230T210000
+DURATION:PT35M
+SUMMARY:Práctica día 10: Leer sin que suene leído
+DESCRIPTION:• Calentamiento vocal\n• Leer sin que suene leíd
+ o\n• Lápiz entre los dientes\n• Ensaya los momentos emotivos
+  (líneas «Este logro…» y «seres queridos lejos») respirando 
+ antes de cada uno\n• Visualización del acto\n\nAbre tu app: 
+ https://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia11@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20261231T210000
+DURATION:PT35M
+SUMMARY:Práctica día 11: Día liviano · Fin de año
+DESCRIPTION:• Respiración diafragmática\n• Afirmaciones\n• V
+ isualización del acto\n\nAbre tu app: https://carloskossik.g
+ ithub.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia12@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20270101T210000
+DURATION:PT35M
+SUMMARY:Práctica día 12: Día liviano · Año nuevo
+DESCRIPTION:• Respiración 4-7-8\n• Escucha tu grabación del 
+ día 9 y anota un ajuste\n• Diario de evidencias\n\nAbre tu a
+ pp: https://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia13@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20270102T210000
+DURATION:PT35M
+SUMMARY:Práctica día 13: Ensayo de pie
+DESCRIPTION:• Prepara tu versión impresa para el atril (pest
+ aña Discurso → Imprimir)\n• Calentamiento vocal\n• Ensayo co
+ n tiempo real\, de pie\n• GRABA el discurso completo (3.ª me
+ dición) y envíalo a Carlos\n\nAbre tu app: https://carloskos
+ sik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia14@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20270103T210000
+DURATION:PT35M
+SUMMARY:Práctica día 14: Ensayo con público
+DESCRIPTION:• Calentamiento vocal\n• Prueba de voz al fondo 
+ de la sala\n• Ensaya el discurso completo frente a una perso
+ na y pídele un comentario concreto\n• Anota en tu diario lo 
+ que te dijo\n\nAbre tu app: https://carloskossik.github.io/p
+ lan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia15@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20270104T210000
+DURATION:PT35M
+SUMMARY:Práctica día 15: Ensayo general
+DESCRIPTION:• Calentamiento vocal\n• Ensayo con tiempo real\
+ n• Sugerencia: ensaya con la ropa y los zapatos que usarás e
+ n el acto\n• Graba el discurso completo\n\nAbre tu app: http
+ s://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia16@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20270105T210000
+DURATION:PT35M
+SUMMARY:Práctica día 16: Imprevistos y medición final
+DESCRIPTION:• Calentamiento vocal\n• Ensaya retomar después 
+ de una interrupción: detente a mitad de un bloque\, respira 
+ y sigue desde la barra siguiente\n• Ensaya la espera del apl
+ auso después de «Este logro también les pertenece»\n• GRABA 
+ el discurso completo (medición final) y envíalo a Carlos\n\n
+ Abre tu app: https://carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-dia17@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART:20270106T210000
+DURATION:PT35M
+SUMMARY:Práctica día 17: Víspera: cuidar la voz
+DESCRIPTION:• Un solo ensayo completo\, suave\n• Respiración
+  diafragmática\n• Visualización del acto\n• Prepara tu carpe
+ ta con el discurso impreso\n• Lee tu diario de evidencias y 
+ duerme bien\n\nAbre tu app: https://carloskossik.github.io/p
+ lan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de practicar tu discurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plan-jeisy-acto@comunicarte
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Ceremonia de titulación: ¡tu discurso!
+DESCRIPTION:Revisa el protocolo del Día D en tu app: https:/
+ /carloskossik.github.io/plan-jeisy/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana es tu discurso
+TRIGGER:-PT4H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
