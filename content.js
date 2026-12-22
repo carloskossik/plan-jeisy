@@ -4,7 +4,7 @@
    su progreso se guarda aparte, en su teléfono.
    ===================================================================== */
 window.PLAN = {
-  version: "1.2",
+  version: "1.3",
   whatsapp: "584242538793",  // WhatsApp de Carlos para los reportes
   carrera: "Gastronomía Internacional",
   nombre: "Jeisy",
@@ -60,7 +60,7 @@ window.DISCURSO = [
   { b:"b4", t:"A nuestros coordinadores, / a los equipos académicos / y a la Dirección de Asuntos Estudiantiles, / la DAE, / gracias por acompañarnos más allá de las aulas. /", v:"Mira hacia donde esté el equipo de la DAE, si lo ubicas.", tono:"cálido", vol:"medio" },
   { b:"b4", t:"En lo personal, / recibí un acompañamiento que fue fundamental para continuar mis estudios. // Por eso sé / que detrás de cada orientación y de cada gestión / puede haber una historia que cambia de rumbo. //", v:"Tono personal, un poco más bajo.", tono:"personal", vol:"bajo-medio" },
   { b:"b4", t:"A nuestras familias, / parejas y amigos, / gracias por comprender nuestras ausencias, / por escucharnos después de un día difícil / y por celebrar cada pequeño avance. /", v:"Busca a tu familia con la mirada.", tono:"cálido", vol:"medio" },
-  { b:"b4", t:"[R] Este logro / también *les pertenece*. //", v:"RESPIRA antes. Lento. Aquí suele venir un aplauso: espera a que termine antes de seguir.", tono:"emotivo", vol:"medio", clave:true, aplauso:true },
+  { b:"b4", t:"[R] Este logro / también *les pertenece*. //", v:"RESPIRA antes. Lento: en tu diagnóstico la dijiste en 2 segundos; tómate 3 o 4. Aquí suele venir un aplauso: espera a que termine antes de seguir.", tono:"emotivo", vol:"medio", clave:true, aplauso:true },
   { b:"b4", t:"[R] Y a quienes, / por distintas circunstancias, / tenemos a nuestros seres queridos lejos, / deseo que este momento sea también una manera de *abrazarlos en la distancia*. //", v:"RESPIRA antes. Volumen más bajo. Si se te quiebra la voz: pausa, respira y sigue. Está bien emocionarse.", tono:"emotivo", vol:"bajo", clave:true },
   { b:"b5", t:"Queridos compañeros, // hoy celebramos la culminación de una etapa académica, / pero también tenemos la oportunidad de reflexionar / sobre lo que significa convertirnos en profesionales. //", v:"Cambio de bloque: sube la energía, voz más firme.", tono:"firme", vol:"medio-alto" },
   { b:"b5", t:"Desde la gastronomía internacional, / he comprendido que nuestro trabajo va mucho más allá de elaborar un plato. // Tenemos la capacidad de despertar emociones, / preservar culturas, / crear experiencias / y *conectar a las personas*. //", v:"Habla con orgullo de tu oficio.", tono:"firme", vol:"medio-alto" },
@@ -76,11 +76,30 @@ window.DISCURSO = [
   { b:"b6", t:"Que tengamos la generosidad de compartir lo que sabemos / y la disposición de aprender de quienes nos rodean. //", v:"Crece y cierra la serie.", tono:"crece", vol:"medio-alto" },
   { b:"b6", t:"Porque la educación no solo transforma lo que sabemos, / sino también / lo que creemos que somos capaces de hacer. //", v:"Pausa breve después de «sino también».", tono:"firme", vol:"medio-alto" },
   { b:"b6", t:"Hoy somos el resultado de muchas decisiones, / de muchas personas que nos acompañaron / y de una versión de nosotros mismos que, / algún día, / decidió *atreverse*. //", v:"Ralentiza: aquí se une el final con el comienzo del discurso.", tono:"baja", vol:"medio" },
-  { b:"b6", t:"Que nunca olvidemos / a esa persona. ///", v:"LO MÁS SUAVE de todo el discurso. Pausa muy larga después (unos 3 segundos).", tono:"suave", vol:"bajo", clave:true },
+  { b:"b6", t:"Que nunca olvidemos / a esa persona. ///", v:"LO MÁS SUAVE y LENTO de todo el discurso: en tu diagnóstico duró 2 segundos y la pausa después, 1,3. Meta: decirla en 3 o 4 segundos y esperar 3 antes de «Felicitaciones».", tono:"suave", vol:"bajo", clave:true },
   { b:"b6", t:"*Felicitaciones*, / queridos compañeros. //", v:"Sube volumen y energía. Sonríe y mira a todos.", tono:"alto", vol:"alto" },
-  { b:"b6", t:"Que nuestro conocimiento se convierta en *acción*, / nuestra vocación en *propósito* / y nuestro trabajo en una *contribución positiva a la sociedad*. //", v:"En crescendo: la última parte es la más fuerte.", tono:"crece", vol:"alto", clave:true },
+  { b:"b6", t:"Que nuestro conocimiento se convierta en *acción*, / nuestra vocación en *propósito* / y nuestro trabajo en una *contribución positiva a la sociedad*. //", v:"En crescendo: la última parte es la más fuerte. En tu diagnóstico el cierre sonó con la misma energía que el resto: aquí tiene que subir.", tono:"crece", vol:"alto", clave:true },
   { b:"b6", t:"Muchas gracias.", v:"Lento. Sostén la mirada y espera el aplauso antes de retirarte.", tono:"cálido", vol:"medio", aplauso:true }
 ];
+
+/* ---------------------------------------------------------------------
+   DIAGNÓSTICO DE LA GRABACIÓN BASE (21 dic 2026)
+   --------------------------------------------------------------------- */
+window.DIAGNOSTICO = {
+  fecha:"21 de diciembre",
+  datos:"8 min 55 s · unos 110 palabras por minuto",
+  fuertes:[
+    "Leíste el discurso completo, claro y sin cortarte. La duración (8:55) está dentro del máximo de 10 minutos.",
+    "Respetas la partitura: en las pausas largas (//) te detuviste casi 9 de cada 10 veces. Antes de «Porque detrás de cada diploma» hiciste una pausa de casi 3 segundos: perfecta.",
+    "Tu ritmo es tranquilo y estable, nada atropellado, y la anécdota del cuchillo fluye muy bien."
+  ],
+  prioridades:[
+    "Darles tiempo a los momentos clave: «Este logro también les pertenece» y «Que nunca olvidemos a esa persona» los dijiste en unos 2 segundos cada uno. Merecen 3 o 4, y una pausa de 3 segundos antes de «Felicitaciones».",
+    "Más contraste: tu tono y tu volumen se mantienen casi iguales de principio a fin. Las frases suaves tienen que sonar más suaves y el cierre tiene que crecer.",
+    "Fidelidad al texto: cambiaste algunas palabras al leer y una de ellas cambia el sentido de la frase. Practica el ejercicio «Frases que cambiaste al leer»."
+  ],
+  cuidado:"Cuida tu voz estos días: agua a sorbos, nada de forzar ni gritar. Si te duele o estás ronca, ese día haz solo respiración y lectura en voz suave. Si no mejora en unos días, consulta a un médico."
+};
 
 /* ---------------------------------------------------------------------
    EJERCICIOS (cada uno con su contador de segundos)
@@ -166,6 +185,13 @@ window.EJERCICIOS = [
     ciclo:[["Lenta",8],["Normal",5],["En su frase",8]], rep:10,
     fuente:"Palabras tomadas de tu discurso. Método lento-rápido del libro «Locución y voz para redes»." },
 
+  { id:"d6", cat:"Dicción", titulo:"Frases que cambiaste al leer",
+    para:"En tu grabación base cambiaste algunas palabras. Repasa las frases correctas hasta que salgan solas.",
+    pasos:["Lee cada frase despacio, tal como está escrita.","Repítela a ritmo normal, sin mirar.","Si alguna se te sigue cambiando, márcala en tu discurso con una nota."],
+    lista:["Algunos recién EGRESADOS de la enseñanza media","Compartí con compañeros de LAS JORNADAS diurna y vespertina","Todos COMPARTIMOS algo","Disciplina, renuncias y perseverancia (sin repetir)","Incluso cuando nosotros mismos todavía ESTÁBAMOS aprendiendo","Sé que DETRÁS de cada orientación","Una historia que cambia DE rumbo","Deseo que ESTE momento sea también…","Reflexionar SOBRE lo que significa","Desde la gastronomía INTERNACIONAL","Seguramente encontraremos DESAFÍOS","Ni el miedo nos impida reconocer","Lo que creemos que somos capaces de HACER"],
+    ciclo:[["Lenta, como está escrita",8],["Ritmo normal, sin mirar",6]], rep:13,
+    fuente:"Diagnóstico de tu grabación base del 21 de diciembre (comparación palabra por palabra con tu discurso)." },
+
   /* LECTURA Y ORATORIA */
   { id:"o1", cat:"Lectura", titulo:"Mide tu velocidad",
     para:"Saber si vas rápido por nervios. Meta para la ceremonia: 120 a 130 palabras por minuto.",
@@ -192,6 +218,12 @@ window.EJERCICIOS = [
     pasos:["Pídele a alguien que se ubique lejos de ti (otro extremo de la casa o de la sala).","Di una frase de prueba sin forzar la voz.","Pídele que la repita: si no la entendió, abre más la boca antes de subir el volumen."],
     ciclo:[["Frase de prueba",15],["Comprobación",30]], rep:3,
     fuente:"«Oratoria en mapas», mapa 29 (voz adaptada al entorno)." },
+
+  { id:"o6", cat:"Lectura", titulo:"Contrastes: suave y fuerte",
+    para:"Tu diagnóstico mostró un tono y un volumen parejos. Este ejercicio entrena la diferencia entre tus frases más suaves y las más fuertes.",
+    pasos:["Di «Este logro también les pertenece» lento y cálido, en unos 4 segundos.","Di «Que nunca olvidemos a esa persona» lo más suave del discurso, sin susurrar; luego cuenta 3 segundos en silencio.","Di «Felicitaciones, queridos compañeros» con más volumen y una sonrisa.","Di la frase final creciendo: «acción… propósito… contribución positiva a la sociedad».","Grábate y escucha si se nota la diferencia."],
+    ciclo:[["«Este logro…» lento y cálido",8],["«Que nunca olvidemos…» suave",8],["Silencio",3],["«Felicitaciones…» con energía",6],["Frase final, creciendo",12]], rep:3,
+    fuente:"Diagnóstico de tu grabación base y partitura de tu discurso. Libro «Locución y voz para redes»: hablar con el mismo ritmo y volumen todo el tiempo es la señal más clara de que alguien está leyendo." },
 
   /* MENTE */
   { id:"m1", cat:"Mente", titulo:"Afirmaciones en voz alta",
@@ -253,15 +285,19 @@ window.DIAS = {
     ["Respiración diafragmática (5 min)","r1"],
     ["Afirmaciones en voz alta","m1"] ]},
   2:{ titulo:"Entender antes de leer", tareas:[
-    ["Calentamiento vocal de 10 minutos","v1"],
+    ["Cuida tu voz: agua a sorbos y nada de forzar. Si te duele o estás ronca, hoy solo respiración y lectura en voz suave"],
+    ["Lee tu diagnóstico (arriba, en esta pestaña)"],
+    ["Calentamiento vocal suave","v1"],
     ["Respiración diafragmática","r1"],
     ["«Sss» sostenida","r2"],
     ["Lee el discurso completo en voz alta y resume cada bloque en una frase (pestaña Discurso)","o2"],
+    ["Frases que cambiaste al leer","d6"],
     ["Afirmaciones","m1"] ]},
   3:{ titulo:"Articulación y primeros bloques", tareas:[
     ["Calentamiento vocal","v1"],
     ["Labios, lengua y mandíbula","d1"],
     ["Vocales claras","d2"],
+    ["Frases que cambiaste al leer","d6"],
     ["Lee con la partitura los bloques 1 y 2 (saludo y camino recorrido)"],
     ["Graba los bloques 1 y 2","rec"],
     ["Diario de evidencias","m4"] ]},
@@ -284,11 +320,13 @@ window.DIAS = {
     ["Palabras difíciles de tu discurso","d5"],
     ["Lee con la partitura el bloque 4; practica respirar antes de «Este logro también les pertenece»"],
     ["Pausas que dan sentido","o3"],
+    ["Contrastes: suave y fuerte","o6"],
     ["Graba el bloque 4","rec"] ]},
   8:{ titulo:"Bloques 5 y 6: profesión, futuro y cierre", tareas:[
     ["Calentamiento vocal","v1"],
     ["Trabalenguas","d4"],
     ["Lee con la partitura los bloques 5 y 6; marca el crescendo final"],
+    ["Contrastes: suave y fuerte","o6"],
     ["Graba los bloques 5 y 6","rec"],
     ["Diario de evidencias","m4"] ]},
   9:{ titulo:"Primer discurso completo con partitura", tareas:[
@@ -299,6 +337,7 @@ window.DIAS = {
   10:{ titulo:"Leer sin que suene leído", tareas:[
     ["Calentamiento vocal","v1"],
     ["Leer sin que suene leído","o2"],
+    ["Frases que cambiaste al leer (solo las que aún se te cambian)","d6"],
     ["Lápiz entre los dientes","d3"],
     ["Ensaya los momentos emotivos (líneas «Este logro…» y «seres queridos lejos») respirando antes de cada uno"],
     ["Visualización del acto","m3"] ]},

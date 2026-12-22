@@ -53,6 +53,7 @@ function renderHoy() {
       <div><div class="tx" data-a="edit" tabindex="0">${esc(t.txt)}</div>${t.ex ? `<button class="btn sm alt" data-a="go" style="margin-top:6px">${t.ex === "rec" ? "Ir a grabar" : "Abrir ejercicio"}</button>` : ""}</div>
       <button class="ico" data-a="del" aria-label="Borrar tarea">✕</button>
     </div>`).join("") || `<p class="muted">Sin tareas. Agrega una abajo.</p>`;
+  const G = window.DIAGNOSTICO; if (G) { $("diagBox").classList.remove("hide"); $("diagBody").innerHTML = `<p class="muted">${esc(G.fecha)} · ${esc(G.datos)}</p><b>Lo que ya haces bien</b><ul>${G.fuertes.map(x => `<li>${esc(x)}</li>`).join("")}</ul><b>Tus 3 prioridades</b><ol>${G.prioridades.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p style="background:var(--bg);border-radius:10px;padding:8px 10px"><b>Cuida tu voz:</b> ${esc(G.cuidado)}</p>`; if (n <= 3 && !S.diagVisto) { $("diagBox").open = true; S.diagVisto = 1; save(); } }
   $("affTxt").textContent = window.AFIRMACIONES[(n - 1) % window.AFIRMACIONES.length];
   $("diaD").classList.toggle("hide", n < 16);
   $("diaDList").innerHTML = window.DIA_D.map(x => `<li>${esc(x[0])} <span class="muted">(${esc(x[1])})</span></li>`).join("");
